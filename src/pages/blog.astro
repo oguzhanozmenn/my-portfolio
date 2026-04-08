@@ -1,0 +1,87 @@
+---
+// src/pages/blog.astro
+const name = "Oğuzhan Özmen";
+const articles = [
+  {
+    title: "Cebimizdeki Yapay Zeka Aslında Nerede Çalışıyor?",
+    date: "Mart 2026",
+    readTime: "5 dk",
+    link: "https://medium.com/aws-b%C3%BClent-ecevit-university/cebimizdeki-yapay-zeka-asl%C4%B1nda-nerede-%C3%A7al%C4%B1%C5%9F%C4%B1yor-c4b1360c1fa6",
+    description: "Mobil cihazlarımızdaki yapay zeka modellerinin arkasındaki bulut bilişim gücünü ve AWS servislerinin bu süreçteki rolünü incelediğim teknik yazım."
+  },
+  {
+    title: "Yazılımcılar Neden DevOps'a Yöneliyor?",
+    date: "Aralık 2025",
+    readTime: "4 dk",
+    link: "https://medium.com/@ozmenoguz541/yaz%C4%B1l%C4%B1mc%C4%B1lar-neden-devopsa-y%C3%B6neliyor-1e4287d4044b",
+    description: "Modern yazılım geliştirme süreçlerinde DevOps kültürünün önemi ve bir yazılımcının neden operasyonel süreçlere dahil olması gerektiği üzerine bir analiz."
+  },
+  {
+    title: "What is Machine Learning?",
+    date: "Ekim 2025",
+    readTime: "3 dk",
+    link: "https://medium.com/@ozmenoguz541/what-is-machine-learning-6abed8fdd293",
+    description: "Makine öğrenmesinin temel kavramlarını, çalışma mantığını ve günlük hayattaki karşılıklarını sade bir dille ele alan başlangıç rehberi."
+  }
+];
+---
+
+<html lang="tr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>Makaleler | {name}</title>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+	</head>
+	<body style="background-color: #000; color: #fff; font-family: 'Inter', sans-serif; margin: 0; padding: 0; -webkit-font-smoothing: antialiased;">
+
+		<div style="max-width: 900px; margin: 0 auto; padding: 80px 24px;">
+
+			<nav style="margin-bottom: 80px;">
+				<a href="/" style="color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 4px;">
+					← ANA SAYFA
+				</a>
+			</nav>
+
+			<header style="margin-bottom: 100px;">
+				<h1 style="font-size: clamp(3rem, 8vw, 5rem); font-weight: 900; letter-spacing: -0.05em; margin: 0 0 20px 0; font-style: italic;">
+					MAKALELER.
+				</h1>
+				<p style="font-size: 18px; color: rgba(255,255,255,0.5); max-width: 500px;">
+					Medium üzerinde yayınladığım teknik notlarım ve teknoloji üzerine düşüncelerim.
+				</p>
+			</header>
+
+			<main style="display: flex; flex-direction: column; gap: 60px;">
+				{articles.map((post) => (
+					<article style="display: flex; flex-direction: column; gap: 16px;">
+						<div style="display: flex; gap: 16px; font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.1em;">
+							<span>{post.date}</span>
+							<span>•</span>
+							<span>{post.readTime} OKUMA</span>
+						</div>
+
+						<a href={post.link} target="_blank" style="color: #fff; text-decoration: none;">
+							<h2 style="font-size: 26px; font-weight: 700; margin: 0; line-height: 1.2; transition: opacity 0.3s ease;" onmouseover="this.style.opacity='0.6'" onmouseout="this.style.opacity='1'">
+								{post.title}
+							</h2>
+						</a>
+
+						<p style="font-size: 16px; color: rgba(255,255,255,0.5); line-height: 1.6; margin: 0; max-width: 750px;">
+							{post.description}
+						</p>
+
+						<a href={post.link} target="_blank" style="font-size: 12px; font-weight: 900; color: #fff; text-decoration: none; border-bottom: 1px solid #fff; width: fit-content; padding-bottom: 2px; margin-top: 8px; text-transform: uppercase; letter-spacing: 0.05em;">
+							Medium'da Devamını Oku &rarr;
+						</a>
+					</article>
+				))}
+			</main>
+
+			<footer style="margin-top: 150px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1); text-align: center; color: rgba(255,255,255,0.2); font-size: 10px; letter-spacing: 0.2em;">
+				{name.toUpperCase()} // BLOG ARŞİVİ
+			</footer>
+
+		</div>
+	</body>
+</html>

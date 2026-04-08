@@ -1,11 +1,121 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+// src/pages/index.astro
+const name = "Oğuzhan Özmen";
+const role = "Cloud and DevOps Engineer";
+const bio = "Infrastructure as Code (IaC) prensipleriyle tasarlanmış Cloud-Native çözümler, otomasyon sistemleri ve AI tabanlı DevOps araçları üzerine çalışıyorum. Karmaşık altyapıları şık ve sürdürülebilir hale dönüştürmeyi seviyorum.";
 ---
 
-<Layout>
-	<Welcome />
-</Layout>
+<html lang="tr">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width" />
+		<title>{name} | Portfolio</title>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+	</head>
+	<body style="background-color: #000; color: #fff; font-family: 'Inter', sans-serif; margin: 0; padding: 0; -webkit-font-smoothing: antialiased;">
+
+		<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px;">
+
+			<header style="display: flex; justify-content: space-between; align-items: center; padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.1);">
+				<div style="font-size: 20px; font-weight: 900; letter-spacing: -0.02em;">
+					{name.toUpperCase()}.
+				</div>
+				<nav class="nav-menu">
+					<ul style="display: flex; gap: 32px; list-style: none; padding: 0; margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">
+						<li><a href="/" style="color: #fff; text-decoration: none; border-bottom: 2px solid #fff; padding-bottom: 4px;">Ana Sayfa</a></li>
+						<li><a href="/hakkimda" style="color: rgba(255,255,255,0.5); text-decoration: none;">Hakkımda</a></li>
+						<li><a href="/projeler" style="color: rgba(255,255,255,0.5); text-decoration: none;">Projeler</a></li>
+						<li><a href="/blog" style="color: rgba(255,255,255,0.5); text-decoration: none;">Makaleler</a></li>
+					</ul>
+				</nav>
+				<a href="mailto:iletisim@oguzhan.com" style="background: #fff; color: #000; text-decoration: none; font-size: 12px; font-weight: 800; padding: 12px 24px; border-radius: 4px; text-transform: uppercase;">
+					Let's Talk
+				</a>
+			</header>
+
+			<main style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 80px; align-items: center; padding: 100px 0;">
+
+				<div style="display: flex; flex-direction: column; gap: 32px;">
+					<span style="font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.3em; font-style: italic;">
+						Hoş Geldiniz.
+					</span>
+					<h1 style="font-size: clamp(3rem, 6vw, 5rem); font-weight: 900; line-height: 0.9; letter-spacing: -0.05em; margin: 0;">
+						Merhaba, ben <br/> <span style="font-style: italic; color: #fff;">{name.split(' ')[0]}.</span>
+					</h1>
+					<h2 style="font-size: 22px; font-weight: 400; color: rgba(255,255,255,0.7); margin: 0;">
+						{role}
+					</h2>
+					<p style="font-size: 18px; color: rgba(255,255,255,0.5); line-height: 1.6; max-width: 520px; margin: 0;">
+						{bio}
+					</p>
+
+					<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px;">
+						<a href="/projeler" style="background: #fff; color: #000; text-decoration: none; font-weight: 800; padding: 18px 36px; border-radius: 2px; text-transform: uppercase; font-size: 14px;">
+							Projeler <span style="margin-left: 8px;">&lt;/&gt;</span>
+						</a>
+						<a href="/cv.pdf" target="_blank" style="background: transparent; color: #fff; text-decoration: none; font-weight: 700; padding: 18px 36px; border: 1px solid rgba(255,255,255,0.2); border-radius: 2px; text-transform: uppercase; font-size: 14px;">
+							CV Görüntüle ↗
+						</a>
+					</div>
+
+					<div style="display: flex; gap: 24px; margin-top: 40px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em;">
+						<a href="https://github.com" target="_blank" class="social-link">GITHUB</a>
+						<a href="https://linkedin.com" target="_blank" class="social-link">LINKEDIN</a>
+						<a href="https://medium.com" target="_blank" class="social-link">MEDIUM</a>
+					</div>
+				</div>
+
+				<div style="position: relative; width: 100%; display: flex; justify-content: flex-end;">
+					<div class="photo-container" style="width: 100%; max-width: 580px; aspect-ratio: 4/5; border: 1px solid rgba(255,255,255,0.1); background: #0a0a0a; overflow: hidden; position: relative; transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);">
+
+						<img src="/profil.jpg" alt={name} style="position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0.8; transition: all 0.6s ease;" class="profile-img" />
+
+						<div style="position: absolute; bottom: 30px; left: -40px; font-size: 10px; font-family: monospace; color: rgba(255,255,255,0.2); text-transform: uppercase; letter-spacing: 0.4em; transform: rotate(-90deg);">
+							O.OZMEN // 2026
+						</div>
+					</div>
+
+					<div style="position: absolute; top: -20px; right: -20px; width: 120px; height: 120px; border-top: 2px solid #fff; border-right: 2px solid #fff; z-index: -1; opacity: 0.3;"></div>
+				</div>
+
+			</main>
+
+			<footer style="margin-top: 100px; padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center; color: rgba(255,255,255,0.2); font-size: 10px; letter-spacing: 0.1em;">
+				<span>© 2026 {name.toUpperCase()}</span>
+				<span>DESIGNED BY OĞUZHAN</span>
+			</footer>
+
+		</div>
+
+		<style>
+			/* Masaüstü menü kontrolü */
+			.nav-menu { display: none; }
+			@media (min-width: 768px) {
+				.nav-menu { display: block; }
+			}
+
+			/* Sosyal linkler için hafif solma */
+			.social-link {
+				color: #fff;
+				text-decoration: none;
+				opacity: 0.4;
+				transition: opacity 0.3s ease;
+			}
+			.social-link:hover { opacity: 1; }
+
+			/* Fotoğraf Hover Efektleri (Renkli fotoğraf için güncellendi) */
+			.photo-container:hover {
+				border-color: rgba(255,255,255,0.4);
+				transform: translateY(-5px);
+			}
+			.photo-container:hover .profile-img {
+				/* Grayscale kaldırıldı, sadece opaklık ve ölçek değişiyor */
+				opacity: 1;
+				transform: scale(1.05);
+			}
+
+			/* Link Hover */
+			a { transition: all 0.3s ease; }
+		</style>
+	</body>
+</html>
